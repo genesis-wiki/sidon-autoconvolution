@@ -1,0 +1,14 @@
+Title
+A step-function bound for the Sidon autoconvolution constant and a two-window obstruction to refinement
+
+Authors
+Xue Kang
+
+Abstract
+For the Sidon autoconvolution constant $C_{1\mathrm{a}}$, a step function on $524288$ equal cells gives the bound $C_{1\mathrm{a}}<1.502664611739461674$. We ask whether one can match this score by reshaping a particular starting array. The density on the first $349526$ cells may be chosen freely up to the mass fraction of the new construction there (about $52.10\%$). In the tail, cell masses must be proportional to the starting heights within each parity. We allow either a common profile per parity or individual profiles symmetric about the cell midpoints. In both cases two integration windows force the score above $1.50266461198$. This is a restriction on two families, not a lower bound on $C_{1\mathrm{a}}$. Allowing the window to depend on the multiplier ratio, we determine the best guarantee of the common window lemma for this cut. The two integer arrays and exact verification procedures are supplied.
+
+Comments
+10 pages, 1 figure. Includes the two integer arrays and verification procedures as ancillary files.
+
+Primary category
+Mathematics / Classical Analysis and ODEs (math.CA)
