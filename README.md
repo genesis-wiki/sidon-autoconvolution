@@ -2,6 +2,8 @@
 
 Xue Kang · Independent Researcher · ORIGIN / 0x00 · [ORCID](https://orcid.org/0009-0000-0388-4444)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25338511.svg)](https://doi.org/10.5281/zenodo.25338511)
+
 [Interactive research story](https://genesis-wiki.github.io/sidon-autoconvolution/) · [Manuscript PDF](two-windows.pdf) · [Data archive](research-data.zip) · [Manuscript source](01-arxiv-source.zip)
 
 **Status:** Public research manuscript and exact verification data; not externally human peer-reviewed. A local non-author Lean review covers only the upper bound, not a formalization of the whole manuscript. This is not an announced arXiv preprint.
@@ -38,7 +40,7 @@ One Windows run of `python -B verify_v1.py research-data.zip` completed in 33.36
 * `research-data.zip` and `data/`: arrays `b`, `c`, `checks.txt`, and retained upstream license, notice and change records.
 * `01-arxiv-source.zip`: manuscript source and ancillary files.
 * `verify_v1.py`: standalone exact-integer array verifier.
-* `CITATION.cff`: machine-readable citation metadata. No DOI has yet been issued for this version.
+* `CITATION.cff`: machine-readable citation metadata for this release.
 
 ## Attribution, AI use and licenses
 
@@ -53,9 +55,12 @@ The repository contains material under multiple licenses. Original manuscript an
   author = {Kang, Xue},
   title = {A step-function bound for the Sidon autoconvolution constant and a two-window obstruction to refinement},
   year = {2026},
+  doi = {10.5281/zenodo.25338511},
   note = {Public research manuscript; not externally human peer-reviewed},
   url = {https://genesis-wiki.github.io/sidon-autoconvolution/}
 }
 ```
 
-The version DOI and concept DOI will be added only after they exist.
+Version DOI: [https://doi.org/10.5281/zenodo.25338511](https://doi.org/10.5281/zenodo.25338511)
+
+Concept DOI: [https://doi.org/10.5281/zenodo.25338510](https://doi.org/10.5281/zenodo.25338510)
