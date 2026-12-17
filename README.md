@@ -64,3 +64,5 @@ The repository contains material under multiple licenses. Original manuscript an
 Version DOI: [https://doi.org/10.5281/zenodo.25338511](https://doi.org/10.5281/zenodo.25338511)
 
 Concept DOI: [https://doi.org/10.5281/zenodo.25338510](https://doi.org/10.5281/zenodo.25338510)
+
+Software Heritage snapshot: [swh:1:snp:130d74f9533405393e4b9d11d3b56fc33c5f4d3c](https://archive.softwareheritage.org/swh:1:snp:130d74f9533405393e4b9d11d3b56fc33c5f4d3c/) (includes `main` at `c7e8e356513d63cf459b333dfda1b625a80c1269` and the `v1.0.0` tag).
