@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the public research manuscript and its exact verification data."
+title: "A step-function bound for the Sidon autoconvolution constant and a two-window obstruction to refinement"
+authors:
+  - family-names: Kang
+    given-names: Xue
+    orcid: "https://orcid.org/0009-0000-0388-4444"
+    affiliation: Independent Researcher
+type: dataset
+date-released: "2026-12-14"
+url: "https://genesis-wiki.github.io/sidon-autoconvolution/"
+repository-code: "https://github.com/genesis-wiki/sidon-autoconvolution"
+abstract: "Public research manuscript and exact verification data, not externally human peer-reviewed."

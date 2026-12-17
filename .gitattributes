@@ -1,0 +1,3 @@
+# Checksums of research-data members and the verifier are byte-exact on all platforms.
+data/*.txt -text
+verify_v1.py -text

@@ -1,34 +1,59 @@
-# Fair dice, uneven odds / 公平的骰子，偏心的游戏
+# A step-function bound for the Sidon autoconvolution constant and a two-window obstruction to refinement
 
-**ORIGIN Research · 0x00 · Xue Kang**
+Xue Kang · Independent Researcher · ORIGIN / 0x00 · [ORCID](https://orcid.org/0009-0000-0388-4444)
 
-[Interactive research story / 互动研究手记](https://genesis-wiki.github.io/sidon-autoconvolution/) · [Paper (PDF)](two-windows.pdf) · [Data and checking instructions](research-data.zip) · [Paper source](01-arxiv-source.zip)
+[Interactive research story](https://genesis-wiki.github.io/sidon-autoconvolution/) · [Manuscript PDF](two-windows.pdf) · [Data archive](research-data.zip) · [Manuscript source](01-arxiv-source.zip)
 
-The full interactive story is in Chinese; English, Japanese, Korean and Russian overviews are available on the site.
+**Status:** Public research manuscript and exact verification data; not externally human peer-reviewed. A local non-author Lean review covers only the upper bound, not a formalization of the whole manuscript. This is not an announced arXiv preprint.
 
-## 中文
+## Result and scope
 
-两颗公平骰子的点数之和，为什么会让 7 比 12 容易出现六倍？这篇互动手记从这个例子出发，介绍 Sidon 自卷积问题。论文给出一个 524,288 格构造，其上界小于 1.502664611739461674，并研究两类受限制的修改为何无法追平它。移动分界时，换窗方法能排除的情况从 220 增至 395；另一种论证增加至 396。这是证明范围的变化，不是分数再次改善，也不是整个问题的下界。
+The non-negative, 524,288-cell integer step function `c` gives
 
-## English
+```
+C_1a <= Q(c) = 791385942597119181760313660834429403136 /
+                  526655074202501425277981056443328960681
+             < 1.502664611739461674.
+```
 
-Why is a sum of seven six times as likely as twelve when two fair dice are rolled? The interactive story uses this example to introduce the Sidon autoconvolution problem. The manuscript gives a 524,288-cell construction with an upper bound below 1.502664611739461674 and studies why two restricted families of modifications cannot match it. As the cutoff moves, a revised window rule excludes 395 cases rather than 220; a separate argument adds one more, for 396. This extends the proof's scope, not the score, and is not a global lower bound.
+The displayed decimal is rounded strictly upward. The paper also studies two restricted families of changes to a base array `b`. Two-window arguments rule out 220 and 395 eligible cuts in the respective specified settings; a further argument covers 396 cuts for the specified unit-window setting. These counts are not a global lower bound for C_1a and do not improve the construction's score.
 
-## 日本語
+## Exact, zero-dependency verification
 
-公平なサイコロ二つの和で、なぜ 7 は 12 の 6 倍出やすいのでしょうか。この例から Sidon 自己畳み込みの問題を紹介します。論文は 524,288 区間の構成による 1.502664611739461674 未満の上界を示し、二つの制限付き変更がその値に追いつけない理由を調べます。分割位置について窓の選び方を変えると、除外できる場合は 220 から 395 に増え、別の議論で 396 になります。これは証明範囲の拡大であり、構成の値の再改善や問題全体の下界ではありません。
+Install Python 3 and run from this repository directory:
 
-## 한국어
+```sh
+python verify_v1.py research-data.zip
+```
 
-공정한 주사위 두 개의 합에서 왜 7은 12보다 여섯 배 더 자주 나올까요? 이 예시에서 출발해 Sidon 자기합성곱 문제를 소개합니다. 논문은 524,288개 구간의 구성으로 1.502664611739461674보다 작은 상계를 제시하고, 제한된 두 가지 수정 방식이 그 값에 도달하지 못하는 이유를 살펴봅니다. 경계를 바꿀 때 창 선택법으로 제외할 수 있는 경우는 220개에서 395개로 늘고, 별도 논증으로 396개가 됩니다. 이는 증명 범위의 확장이지 구성 값의 추가 개선이나 문제 전체의 하계가 아닙니다.
+The verifier reads both arrays directly from the archive, checks pinned hashes and non-negativity, and reconstructs every coefficient of each linear autoconvolution with integer number-theoretic transforms modulo a certified prime large enough to avoid wraparound. It checks the unique maxima, mass, exact rational values and upward decimal rounding. It uses the Python standard library and no floating point. The verifier covers the numerical upper-bound certificates; the two-window arguments require separate checking.
 
-## Русский
+`SHA256SUMS.txt` records hashes for the released PDF, archives and unpacked data. Where a compatible utility is available, run `sha256sum -c SHA256SUMS.txt`.
 
-Почему при броске двух честных костей сумма 7 выпадает в шесть раз чаще, чем 12? На этом примере интерактивный рассказ знакомит с задачей о самосвёртке Сидона. В статье представлена конструкция из 524 288 ячеек, дающая верхнюю границу меньше 1.502664611739461674, и исследуются два ограниченных семейства изменений, которые не достигают этого значения. При изменении границы раздела новое правило выбора окон исключает 395 случаев вместо 220; отдельный аргумент добавляет ещё один, всего 396. Это расширение области доказательства, а не новое улучшение значения и не нижняя граница всей задачи.
+## Files
 
-## Provenance and status / 来源与状态
+* `two-windows.pdf`: manuscript.
+* `research-data.zip` and `data/`: arrays `b`, `c`, `checks.txt`, and retained upstream license, notice and change records.
+* `01-arxiv-source.zip`: manuscript source and ancillary files.
+* `verify_v1.py`: standalone exact-integer array verifier.
+* `CITATION.cff`: machine-readable citation metadata. No DOI has yet been issued for this version.
 
-- The supplied arrays are derivatives of BalAlperen's public construction, which itself follows earlier work. The archives retain the upstream notices, licenses and description of changes.
-- The paper describes how GPT-family tools, Claude Fable 5.2 and other AI tools were used. Computational and non-author checks are not external human peer review.
-- As of 16 December 2026, this is a research manuscript, not an announced arXiv preprint. No world-record or global-optimality claim is made.
-- This repository contains the manuscript, research data, verification instructions and public research story. It does not contain the ORIGIN product source code.
+## Attribution, AI use and licenses
+
+The arrays derive from the public construction of BalAlperen and earlier work; the included notices preserve that lineage. OpenAI GPT-family tools including Codex assisted exploration, verification and drafting; Claude Fable 5.2 suggested a small example, and other AI tools assisted review and editing. None of these checks constitutes external human peer review.
+
+The repository contains material under multiple licenses. Original manuscript and story: CC BY 4.0; derivative arrays: Apache 2.0 with upstream notices; standalone verifier: MIT. See [LICENSE.md](LICENSE.md) and the notices included with the data. No ORIGIN product source is included.
+
+## Citation
+
+```bibtex
+@misc{Kang2026TwoWindows,
+  author = {Kang, Xue},
+  title = {A step-function bound for the Sidon autoconvolution constant and a two-window obstruction to refinement},
+  year = {2026},
+  note = {Public research manuscript; not externally human peer-reviewed},
+  url = {https://genesis-wiki.github.io/sidon-autoconvolution/}
+}
+```
+
+The version DOI and concept DOI will be added only after they exist.

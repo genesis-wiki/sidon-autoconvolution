@@ -1,0 +1,97 @@
+Notes for an independent reconstruction
+A step-function bound for the Sidon autoconvolution constant and a two-window obstruction to refinement
+Xue Kang, December 2026
+
+Scope and data
+--------------
+The two input sequences are included. Each file has one initial header line
+and then 524288 decimal integers, in index order starting at zero. Check
+nonnegativity, the length, and the common sum S = 91795866939857498164.
+SHA-256 (including the header and final LF, with CRLF converted to LF):
+base.txt     b6a12fb4bda9dc1bf01ac5ea15e7682ee3b6965d810c2e3620f3b8c85ceb2e34
+witness.txt  1a95b6b204ae61634c749944ced10ccb40c1238b0737e5a3df26c1811727b815
+
+The base is b; the witness is c. The results do not depend on recreating the
+optimization or using any particular program. Source notices, upstream rights
+and changes to the data are recorded in NOTICE.txt, LICENSE.txt, CHANGES.txt.
+This is a mathematical verification recipe, not a software distribution.
+
+Computing the arrays
+--------------------
+Use ordinary linear convolution, extending arrays by zero. All comparisons
+below are exact: clear positive denominators before comparing. Given an
+integer sequence a, its square rows are the coefficients of
+(sum a_i x^i)^2. For one exact method use x = 10^w, with w the number
+of digits in sum a_i^2. By Cauchy-Schwarz there is no carry to a new block.
+Read consecutive w-digit blocks from the right, including leading zeroes
+and supplying absent leading zero blocks up to a length of 2 len(a)-1.
+Alternatively use integer polynomial multiplication. Each square must sum
+to the square of the mass. Check the maximum and the number of ties on the
+full coefficient list. Check each reported peak again by a direct dot product.
+The witness peak P equals 12075591165117175014653223584509726 and
+q = 2n P/S^2; use q, not a printed decimal bound, in Sections 7 and 8.
+
+Compute C=b*b, and E and O as the self-convolutions of the even and odd
+subsequences, reindexed starting at zero. For eligible odd k=2j+1 take
+A=E_j, B=O_{j-1}, l=C_{k-2}, r=C_k; check A+B=C_{k-1}. Out-of-range
+rows, including C_{2n-1}, are zero. Set X=min(l,r) in the common lemma.
+For Sections 4 and 5 use the two printed k and then k=873815,873817,...,
+1048575. The test at 1.50266461198 is different from that at q. Count
+a strict success only when the strict sign holds everywhere on the
+closed half, including equal multipliers and axes. Equality is not a pass.
+For a two-variable form a x^2 + b xy + c y^2 on nonnegative, nonzero pairs,
+the exact test is a>0, c>0, and either b>=0 or b^2<4ac.
+
+Checking intervals
+------------------
+For an ordinary quadratic on a closed interval test both endpoints and
+its vertex if it opens upwards and the vertex lies inside. Negate first
+to prove negativity. For Section 6 isolate the root of the difference of
+the two printed P_k in the given interval. Compare all remaining P_k on
+that same interval. Test the two printed height bounds there. The endpoint
+and leading-coefficient checks extend them as described in the proof.
+
+For the small three-center example only, n=18, L=12, c has its final six
+entries equal to one and zero elsewhere, and b has the displayed tail and
+zero prefix. The target is 6. In variables u,v the three sign polynomials
+are 3(Au^2+Xuv+Bv^2)-(du+ev)^2. On each successive sector, substitute a
+nonnegative linear combination of the two bounding rays. Compare the
+resulting form by the test above. Taking the three ratios 1:0, 1:2, 0:1
+separately gives just one positive center at each, respectively 31,33,35.
+
+Scanning cuts
+-------------
+Compute d,e,R by suffix sums of b on even and odd indices, and c on all
+indices. Start at the last index and descend to 349526. Omit cuts with
+zero d,e or R; only 524287 is omitted. Eligible odd k satisfy k>n+L and
+k<2n. With t=(u-v)/(u+v), use the polynomial
+ R^2 [(A+B+X)+2(A-B)t+(A+B-X)t^2] - 2P [(d+e)+(d-e)t]^2.
+For a fixed center per ordering tests are on [-1,0] and [0,1]. A failure
+at t=0 rules out a center in either half. Sorting centers by decreasing
+A+B+X lets one stop once even this necessary test fails. For the movable
+switch and excluded cuts use the two centers, rational switch and blocking
+ratios in Section 7. At any fixed ratio the maximum over eligible centers
+is a suffix maximum in center order, so at most one center is added each
+time the cut decreases. The optimal rule for one cut need not be the same
+as the rule that works uniformly across the specified set.
+
+Checking the extra cut
+----------------------
+Retain l and r separately. In Section 8 form the four columns printed
+implicitly by the two left and two right choices in each row, append 1
+to each column and solve for weights giving (0,0,0,1). Verify every
+weight is positive. Take the weighted sum of each coordinate's absolute
+value, ignoring the appended ones. Write the resulting three sums as
+a,b',x, and substitute u=1+t,v=1-t into
+ R^2 (a u^2 + b' v^2 + x u v) - 2P (du+ev)^2.
+For the resulting quadratic J on [s,t], the Bernstein coefficients are
+J(s), 2J((s+t)/2)-(J(s)+J(t))/2, J(t). All must be positive on the indicated
+intervals. For flat tail profiles the two halves are tested with l or r
+instead of X. For each blocking ratio in the paper find the maximum over
+all eligible half windows, removing cuts already blocked by an earlier
+ratio. The disjoint counts should be 173789, 490 and 86. For the final
+local counterexample use three fractions of 31/60, not 1/2.
+
+These computations are about the stated windows on the accompanying
+data. No failed certificate alone implies a better density, and no claim
+of a globally optimal construction follows from the tests.
