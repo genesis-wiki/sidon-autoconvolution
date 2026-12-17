@@ -1,4 +1,5 @@
 cff-version: 1.2.0
+date-released: 2026-12-17
 message: "Please cite the public research manuscript and its exact verification data."
 title: "A step-function bound for the Sidon autoconvolution constant and a two-window obstruction to refinement"
 authors:
@@ -7,7 +8,6 @@ authors:
     orcid: "https://orcid.org/0009-0000-0388-4444"
     affiliation: Independent Researcher
 type: dataset
-date-released: "2026-12-14"
 url: "https://genesis-wiki.github.io/sidon-autoconvolution/"
 repository-code: "https://github.com/genesis-wiki/sidon-autoconvolution"
 abstract: |-
@@ -15,9 +15,9 @@ abstract: |-
 
   The 524,288-cell nonnegative integer witness c gives C_1a <= Q(c) = 791385942597119181760313660834429403136 / 526655074202501425277981056443328960681 < 1.502664611739461674. The displayed decimal is strictly rounded upward. The manuscript investigates two-window obstructions for explicitly restricted families of changes to a base array b. For the specified data and classes, the fixed and movable two-window procedures certify 220 and 395 eligible cuts; a specified unit-window argument reaches 396. These are not global lower bounds for C_1a.
 
-  Files: two-windows.pdf; 01-arxiv-source.zip; research-data.zip; unpacked base.txt, witness.txt, checks.txt, and accompanying notices; verify_v1.py; SHA256SUMS.txt; citation and license information. The standard-library verifier reconstructs every coefficient by exact integer number-theoretic transforms under a certified sufficiently large prime, checks input hashes, mass, peak, fraction and directed rounding; it does not alone prove the entire manuscript. A local non-author Lean 4.36.0 / NanoDa review covered only the upper bound, not the entire manuscript. This work has not undergone external human peer review.
+  Files: two-windows.pdf; 01-arxiv-source.zip; research-data.zip; unpacked base.txt, witness.txt, checks.txt, and accompanying notices; verify_v1.py; SHA256SUMS.txt; citation and license information. The standard-library verifier reconstructs every coefficient by exact integer number-theoretic transforms under a certified sufficiently large prime, checks input hashes, mass, peak, fraction and directed rounding; it does not alone prove the entire manuscript. One Windows run completed in 33.369 seconds of wall time; runtime depends on the machine. A local non-author Lean 4.36.0 / NanoDa review covered only the upper bound, not the entire manuscript. This work has not undergone external human peer review.
 
-  The arrays derive from public data associated with BalAlperen and earlier contributors; preserve the supplied Apache-2.0 license and upstream notices. Original manuscript and research story: CC BY 4.0. Independent verifier: MIT. Record metadata must declare all applicable licenses rather than implying a single license covers every component.
+  The arrays derive from public data associated with BalAlperen and earlier contributors and retain the Apache-2.0 license and upstream notices. The original manuscript and research story are CC BY 4.0; the standalone verifier is MIT licensed. See LICENSE.md and the notices accompanying the data for component-specific terms.
 
   OpenAI GPT-family tools including Codex assisted exploration, verification and drafting; Claude Fable 5.2 suggested the small three-center example; other AI tools assisted critical reading, editing and presentation. Interactive story: https://genesis-wiki.github.io/sidon-autoconvolution/ . Repository: https://github.com/genesis-wiki/sidon-autoconvolution . The version DOI and any OSF registration DOI will be linked after issuance.
 

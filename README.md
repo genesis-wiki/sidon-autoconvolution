@@ -28,6 +28,8 @@ python verify_v1.py research-data.zip
 
 The verifier reads both arrays directly from the archive, checks pinned hashes and non-negativity, and reconstructs every coefficient of each linear autoconvolution with integer number-theoretic transforms modulo a certified prime large enough to avoid wraparound. It checks the unique maxima, mass, exact rational values and upward decimal rounding. It uses the Python standard library and no floating point. The verifier covers the numerical upper-bound certificates; the two-window arguments require separate checking.
 
+One Windows run of `python -B verify_v1.py research-data.zip` completed in 33.369 seconds of wall time (one Python process, no CPU-affinity binding). Timing depends on the machine; this measurement does not cover the two-window proofs.
+
 `SHA256SUMS.txt` records hashes for the released PDF, archives and unpacked data. Where a compatible utility is available, run `sha256sum -c SHA256SUMS.txt`.
 
 ## Files
